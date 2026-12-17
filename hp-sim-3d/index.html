@@ -24,9 +24,9 @@
         }
       }
     </script>
-    <script type="module" crossorigin src="/assets/hp-sim-3d/index.html-CMiwMcSE.js"></script>
+    <script type="module" crossorigin src="/assets/hp-sim-3d/index.html-CijN3Jjv.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-CEoessIF.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-Bg4qTYnD.css">
   </head>
   <body>
     <main class="layout">
@@ -213,7 +213,12 @@
             </div>
             <div id="speedStatus" class="sim-speed-status sim-hidden" role="status" aria-live="polite"></div>
             <div id="printStatus" class="sim-print-status sim-hidden" role="status" aria-live="polite"></div>
-            <div id="asapStatus" class="sim-print-status sim-hidden" role="status" aria-live="polite"></div>
+            <div id="asapStatus" class="sim-hidden">
+              <strong role="status">Finishing print ASAP</strong>
+              <progress id="asapProgress" max="100" aria-label="Print progress"></progress>
+              <span id="asapDetail" aria-live="off"></span>
+              <button id="cancelAsapBtn" type="button" class="sim-secondary">Cancel ASAP</button>
+            </div>
           </div>
         </div>
       </section>
