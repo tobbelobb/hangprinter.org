@@ -10,8 +10,8 @@
     <script>
       // Apply the remembered colour theme before first paint.
       try {
-        const theme = localStorage.getItem('hp-sim-3d.colorTheme');
-        if (['classic', 'graphite', 'daylight', 'contrast', 'tokyo-night', 'gruvbox', 'nord'].includes(theme)) {
+        const theme = window.frameElement?.dataset.siteTheme ?? localStorage.getItem('hp-sim-3d.colorTheme');
+        if (['classic', 'graphite', 'hangprinter', 'daylight', 'contrast', 'tokyo-night', 'gruvbox', 'nord'].includes(theme)) {
           document.documentElement.dataset.theme = theme;
         }
       } catch {}
@@ -24,9 +24,9 @@
         }
       }
     </script>
-    <script type="module" crossorigin src="/assets/hp-sim-3d/index.html-CijN3Jjv.js"></script>
+    <script type="module" crossorigin src="/assets/hp-sim-3d/index.html-B97TSq_g.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-Bg4qTYnD.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-Cs7Fp6ZW.css">
   </head>
   <body>
     <main class="layout">
