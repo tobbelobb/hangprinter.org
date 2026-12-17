@@ -24,9 +24,9 @@
         }
       }
     </script>
-    <script type="module" crossorigin src="/assets/hp-sim-3d/index.html-DH1iM4WL.js"></script>
+    <script type="module" crossorigin src="/assets/hp-sim-3d/index.html-CXe3ngG3.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-NtyhGfmT.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-BKFcG9-p.css">
   </head>
   <body>
     <main class="layout">
@@ -119,24 +119,6 @@
                     <output id="motorStrengthValue" for="motorStrength">— Nm</output>
                     <span id="motorStrengthHelp" class="sim-setting-help" role="tooltip" aria-hidden="true">Holding torque (Nm). Available torque falls with speed.</span>
                   </label>
-                  <label class="sim-toggle sim-select" for="solverIterations">
-                    <span>Solver Iterations</span>
-                    <select id="solverIterations" aria-describedby="solverIterationsHelp">
-                      <option value="" selected>Machine default</option>
-                      <option value="1">1</option>
-                      <option value="2">2</option>
-                      <option value="4">4</option>
-                      <option value="6">6</option>
-                      <option value="8">8</option>
-                      <option value="10">10</option>
-                      <option value="12">12</option>
-                      <option value="16">16</option>
-                      <option value="20">20</option>
-                      <option value="32">32</option>
-                      <option value="64">64</option>
-                    </select>
-                    <span id="solverIterationsHelp" class="sim-setting-help" role="tooltip" aria-hidden="true">Constraint corrections per physics substep. More iterations improve cable constraint convergence but use more CPU.</span>
-                  </label>
                   <label class="sim-toggle sim-select" for="physicsSubsteps">
                     <span>Physics Substeps</span>
                     <select id="physicsSubsteps" aria-describedby="physicsSubstepsHelp">
@@ -161,7 +143,7 @@
             <input
               type="file"
               id="gcodeFile"
-              accept=".gcode,.txt,.serial,.usda,.csv,.can"
+              accept=".can,.serial,.csv,.txt,.usda,.gcode,.gc,.stl,.3mf,.obj"
               data-reference-presets="Hangprinter_logo6=hangprinterLogo,draw_squares_bigger=straightMovesBigger,draw_squares=straightMoves"
               data-reference-extensions=".txt,.serial,.csv,.can"
               hidden
@@ -173,7 +155,7 @@
             <div id="welcomeHint" class="sim-welcome sim-hidden" role="note">
               <p>
                 <strong>Watch a simulated Hangprinter print.</strong>
-                Press <b>Logo</b> or <b>Squares</b> for a test print, or <b>Upload</b> your own G-code.
+                Press <b>Logo</b> or <b>Squares</b> for a test print, or <b>Upload</b> your own print.
                 <b>Machines</b> picks the printer; <b>Controls</b> pauses, changes speed and measures.
               </p>
               <button id="welcomeHintDismiss" type="button" class="sim-welcome-dismiss" aria-label="Dismiss hint">×</button>
@@ -236,6 +218,8 @@
         </div>
       </section>
     </main>
+
+    <dialog id="uploadGuide" class="upload-guide" aria-labelledby="uploadGuideTitle" aria-describedby="uploadGuideLead"></dialog>
 
   </body>
 </html>
