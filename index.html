@@ -25,9 +25,11 @@
   <meta name="msapplication-TileColor" content="#00aba9">
   <meta name="theme-color" content="#ffffff">
   <title>Hangprinter</title>
-  <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
-  <script type="module" crossorigin src="/assets/script-RKMEleFc.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-BEBMwBLx.css">
+  <script type="module" crossorigin src="/assets/index.html-B1C_zlO4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/assets/script-RKMEleFc.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CmtT5PP_.css">
+  <link rel="stylesheet" crossorigin href="/assets/style-BEBMwBLx.css">
 </head>
 
 <body>
@@ -99,6 +101,10 @@
       <h1>Frameless Freeform Fabrication.</h1>
       <p>Welcome to the community.</p>
     </div>
+    <div id="videoRecovery" hidden>
+      <span role="status"></span>
+      <button type="button">Retry</button>
+    </div>
   </div>
 
   <section class="project-intro">
@@ -112,7 +118,7 @@
   </section>
 
   <div class="img-block left">
-    <video autoplay playsinline loop muted src="/assets/video-1-Cj12tBmJ.mp4"></video>
+    <video preload="none" playsinline loop muted src="/assets/video-1-Cj12tBmJ.mp4"></video>
     <div class="content">
       <!-- <span>So what is Hangprinter ?</span> -->
       <h2>Hangprinter is an open-source precision robot. The <em>line-</em><em>driven</em> <em>design</em> makes it
@@ -122,7 +128,7 @@
   </div>
 
   <div class="img-block right red">
-    <video class="square" autoplay playsinline loop muted src="/assets/3_basic-movement-CMEeSMhQ.mp4"></video>
+    <video class="square" preload="none" playsinline loop muted src="/assets/3_basic-movement-CMEeSMhQ.mp4"></video>
     <div class="content">
       <h2>What Does Line-Driven Mean?</h2>
       <p>The tool head is held in place by lines. The lines are anchored either to a light frame, a crane or a hoist
@@ -328,7 +334,7 @@
   <h2 class="chapter-heading">But it's not all simulation. The Hangprinter Project has lots of little things to make practical use smooth and safe.</h2>
 
   <div class="img-block left">
-    <video class="square" autoplay playsinline loop muted src="/assets/4_position-management-C-dI-AAX.mp4"></video>
+    <video class="square" preload="none" playsinline loop muted src="/assets/4_position-management-C-dI-AAX.mp4"></video>
     <div class="content">
       <h2 id="anchor-test">Position Management</h2>
       <p>High precision is achieved by directly measuring and compensating in software. One example is the optional computer vision system called hp-mark.
@@ -338,7 +344,7 @@
   </div>
 
   <div class="img-block right red">
-    <video class="square" autoplay playsinline loop muted src="/assets/5_auto-calibration-BNvgiK_r.mp4"></video>
+    <video class="square" preload="none" playsinline loop muted src="/assets/5_auto-calibration-BNvgiK_r.mp4"></video>
     <div class="content">
       <h2>Auto-calibration</h2>
       <p>The auto-calibration process creates configuration values and checks config quality, ensuring that the
@@ -360,7 +366,7 @@
   <div class="card-block">
     <img src="/assets/card-block-background-D4QkKTko.png" alt="" class="background-img">
     <div class="card">
-      <video autoplay playsinline loop muted src="/assets/6_flex-compensation-ZbNbIDWM.mp4"></video>
+      <video preload="none" playsinline loop muted src="/assets/6_flex-compensation-ZbNbIDWM.mp4"></video>
       <div class="content">
         <h2>Flex Compensation</h2>
         <p>Even our super stiff lines extend slightly due to the gravitational pull on the extruder. If left unaccounted
@@ -371,7 +377,7 @@
     </div>
 
     <div class="card">
-      <video autoplay playsinline loop muted src="/assets/7_line-collision-detector-l9aiNRr-.mp4"></video>
+      <video preload="none" playsinline loop muted src="/assets/7_line-collision-detector-l9aiNRr-.mp4"></video>
       <div class="content">
         <h2>Line Collision Detector</h2>
         <p>Since some lines point downward during printing, there is a risk of collision with wider prints during
@@ -382,7 +388,7 @@
   </div>
 
   <div class="img-block left">
-    <video autoplay playsinline loop muted src="/assets/8_compatibility-Dd1qM9Ix.mp4"></video>
+    <video preload="none" playsinline loop muted src="/assets/8_compatibility-Dd1qM9Ix.mp4"></video>
     <div class="content">
       <h2>Compatible</h2>
       <p>Hangprinter works with any slicer, extruder, sensor, print bed, or other 3D printing peripheral. It runs widely used firmwares such as ReprapFirmware and Klipper. Many experienced 3D printer operators will feel at home instantly,
@@ -391,7 +397,7 @@
   </div>
 
   <div class="img-block green right">
-    <video class="square" autoplay playsinline loop muted src="/assets/9_safety-DQQp7tkg.mp4"></video>
+    <video class="square" preload="none" playsinline loop muted src="/assets/9_safety-DQQp7tkg.mp4"></video>
     <div class="content">
       <h2>Safety (HP4)</h2>
       <p>Belts are intended to skip, and lines should slide out of their clamp if tightness gets too high. The enclosed
@@ -431,27 +437,6 @@
 
   <div id="there-you-go"></div>
   <script>
-    const everyday = document.querySelector('#FrontPageMain video');
-    everyday.addEventListener('playing', () => everyday.classList.add('started'), { once: true });
-    const film = document.getElementById('hp5r');
-    const playButton = document.querySelector('.film-play');
-    playButton.hidden = false;
-    playButton.addEventListener('click', () => film.play());
-    film.addEventListener('click', event => {
-      event.preventDefault();
-      if (film.paused) film.play();
-      else film.pause();
-    });
-    film.addEventListener('play', () => {
-      everyday.pause();
-      playButton.hidden = true;
-    });
-    film.addEventListener('pause', () => { playButton.hidden = false; });
-    everyday.addEventListener('play', () => film.pause());
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      everyday.play().catch(() => {}); // The poster and controls remain available if autoplay is blocked.
-    }
-
     var img = document.getElementById('FrontPageMain');
     var dx = Math.random() * 8 - 4.0;
     var dy = Math.random() * 8 - 4.0;
