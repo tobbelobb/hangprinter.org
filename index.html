@@ -27,7 +27,7 @@
   <title>Hangprinter</title>
   <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
   <script type="module" crossorigin src="/assets/script-RKMEleFc.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-Bhs7hw5S.css">
+  <link rel="stylesheet" crossorigin href="/assets/index-CjE3Ccj8.css">
 </head>
 
 <body>
@@ -93,33 +93,21 @@
   </nav>
 
   <div id="FrontPageMain">
-    <img class="front-image" src="/assets/1_hero_banner-DlpzmriV.jpg" alt="">
-
+    <video controls playsinline muted preload="none" src="/assets/2_everyday-use-B09rd8xQ.mp4"
+      poster="/assets/2_everyday-use-5vdFLd9H.jpg" aria-label="Everyday use of Hangprinter"></video>
     <div class="content">
       <h1>Frameless Freeform Fabrication.</h1>
       <p>Welcome to the community.</p>
     </div>
   </div>
 
-  <section class="hp-film" id="hp5r" aria-labelledby="hp5r-title">
-    <h2 id="hp5r-title">Hangprinter 5 in motion</h2>
-    <p id="hp5r-description">Watch the simulated HP5r print in clay and plastic. Follow nozzle speed, spool rotation and cable tension as it moves.</p>
-    <video controls playsinline preload="none" poster="/assets/hp5r-telemetry-s1ZoAPb5.jpg"
-      aria-labelledby="hp5r-title" aria-describedby="hp5r-description"
-      src="/assets/hp5r-telemetry-BGkiIr58.mp4">
-      This 50-second film requires a browser that supports MP4 playback.
-    </video>
-  </section>
-
-  <section class="sim-block" id="slideprinter-demo">
-    <div class="sim-inner">
-      <div class="sim-text">
-        <span class="eyebrow">Try it in your browser</span>
-        <h2>Interactive Hangprinter Simulation</h2>
-        <p>Watch a simulated Hangprinter print. Run a built-in print or upload your own G-code to explore the cable-driven motion system.</p>
-      </div>
-
-      <iframe class="sim-frame" src="/hp-sim-3d/" title="Hangprinter simulator" allow="fullscreen" loading="lazy"></iframe>
+  <section class="project-intro">
+    <img src="/assets/1_hero_banner-DlpzmriV.jpg" alt="A ceramic print with curved, hollow walls">
+    <div>
+      <h2>Hangprinter is robotics for people who don't care about robotics.</h2>
+      <p>It's a very unusual robotics project. It's super duper capable but still open-source. It's cheaper and lighter than any comparable robot, it's literally just some motors, some spools, and lines connected together.</p>
+      <p>It's directly useful whenever you need to lift, place, move, carry something, ie a pen for plotting, an extruder for 3d printing, a spray gun for spray painting, a gripper for pick-n-placing and so on.</p>
+      <p>You put it together, push the button, and it just works. There's no rent-extracting entity behind it. Only an open-source dev who has been tirelessly turned every stone to make it perfect, since 2014.</p>
     </div>
   </section>
 
@@ -162,8 +150,19 @@
     </div>
   </div>
 
-  <video playsinline controls src="/assets/2_everyday-use-B09rd8xQ.mp4" poster="/assets/2_everyday-use-5vdFLd9H.jpg"
-    class="full-width"></video>
+  <section id="slideprinter-demo" aria-labelledby="simulation-title">
+    <div class="text-block green">
+      <div class="text-col">
+        <h2 id="simulation-title">The Hangprinter Project has very advanced simulation tools</h2>
+      </div>
+      <div class="text-col">
+        <p>Use them to get a quick overview of how a Hangprinter works.</p>
+      </div>
+    </div>
+    <video id="hp5r" controls playsinline preload="none" poster="/assets/hp5r-D4W5Rx5l.jpg"
+      src="/assets/hp5r-CPg8IDZD.mp4" aria-label="Hangprinter simulation printing in clay and plastic"></video>
+    <iframe src="/hp-sim-3d/" title="Hangprinter simulator" allow="fullscreen" loading="lazy"></iframe>
+  </section>
 
   <div class="img-block left">
     <video class="square" autoplay playsinline loop muted src="/assets/4_position-management-C-dI-AAX.mp4"></video>
@@ -452,6 +451,15 @@
 
   <div id="there-you-go"></div>
   <script>
+    const everyday = document.querySelector('#FrontPageMain video');
+    everyday.addEventListener('playing', () => everyday.classList.add('started'), { once: true });
+    const film = document.getElementById('hp5r');
+    film.addEventListener('play', () => everyday.pause());
+    everyday.addEventListener('play', () => film.pause());
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      everyday.play().catch(() => {}); // The poster and controls remain available if autoplay is blocked.
+    }
+
     var img = document.getElementById('FrontPageMain');
     var dx = Math.random() * 8 - 4.0;
     var dy = Math.random() * 8 - 4.0;
