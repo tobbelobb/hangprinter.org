@@ -24,9 +24,8 @@
         }
       }
     </script>
-    <script type="module" crossorigin src="/assets/hp-sim-3d/index.html-CT7OcltU.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DvF2RPF3.css">
+    <script type="module" crossorigin src="/hp-sim-3d/assets/hp-sim-3d/index.html-CeUUxLRx.js"></script>
+    <link rel="stylesheet" crossorigin href="/hp-sim-3d/assets/index-D-FNgq53.css">
   </head>
   <body>
     <main class="layout">
@@ -139,6 +138,12 @@
                     <input id="closedLoopMotorsToggle" aria-describedby="closedLoopMotorsToggleHelp" type="checkbox">
                     <span>Closed Loop Motors</span>
                     <span id="closedLoopMotorsToggleHelp" class="sim-setting-help" role="tooltip" aria-hidden="true">Corrects motor position using feedback. Motor strength is still limited like a real closed loop motor.</span>
+                  </label>
+                  <label class="sim-toggle sim-select sim-range" for="servoTracking">
+                    <span>Servo Tracking</span>
+                    <input id="servoTracking" aria-describedby="servoTrackingHelp" type="range" min="0" max="3.5" step="0.25" value="3.5">
+                    <output id="servoTrackingValue" for="servoTracking">Perfect</output>
+                    <span id="servoTrackingHelp" class="sim-setting-help" role="tooltip" aria-hidden="true">Closed loop motors only. Left: the machine's ODrive servos, which lag a moving target and are limited in torque and speed. Right: perfect tracking. Between: servos 10, 100 or 1000 times faster and stronger.</span>
                   </label>
                   <label class="sim-toggle sim-select sim-range" for="motorStrength">
                     <span>Motor Strength</span>
