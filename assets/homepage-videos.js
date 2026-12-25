@@ -1,5 +1,3 @@
-import './homepage-videos.css';
-
 const everyday = document.getElementById('intro');
 const introPlay = document.querySelector('.intro-play');
 const films = [...document.querySelectorAll('.simulation-film video')];
